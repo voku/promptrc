@@ -349,7 +349,7 @@ function showPromptMenu(target: HTMLElement, query: string) {
     // Cache the result (with size limit)
     if (patternCache.size >= CACHE_SIZE_LIMIT) {
       const firstKey = patternCache.keys().next().value;
-      patternCache.delete(firstKey);
+      if (firstKey !== undefined) patternCache.delete(firstKey);
     }
     patternCache.set(cacheKey, filteredPatterns);
   }
